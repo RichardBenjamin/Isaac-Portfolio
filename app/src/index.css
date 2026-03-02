@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 3%;
+    --foreground: 210 20% 96%;
+    --card: 220 15% 6%;
+    --card-foreground: 210 20% 96%;
+    --popover: 220 15% 6%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 183 100% 50%;
+    --primary-foreground: 220 20% 3%;
+    --secondary: 220 15% 10%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 220 15% 10%;
+    --muted-foreground: 215 15% 65%;
+    --accent: 183 100% 50%;
+    --accent-foreground: 220 20% 3%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 183 100% 50% / 0.18;
+    --input: 220 15% 15%;
+    --ring: 183 100% 50%;
+    --radius: 0.625rem;
+    
+    --cyan: #00F0FF;
+    --cyan-glow: rgba(0, 240, 255, 0.18);
+    --dark-bg: #07080A;
+    --dark-card: #0E1116;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-[#07080A] text-[#F4F6F8] antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  ::selection {
+    background: rgba(0, 240, 255, 0.3);
+    color: #F4F6F8;
+  }
+}
+
+/* Typography */
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Cyan glow effects */
+.glow-cyan {
+  box-shadow: 0 0 40px rgba(0, 240, 255, 0.18);
+}
+
+.glow-cyan-strong {
+  box-shadow: 0 0 60px rgba(0, 240, 255, 0.35);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+/* Border cyan */
+.border-cyan-glow {
+  border: 2px solid rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+/* Ambient orb pulse */
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.22;
+  }
+}
+
+.orb-pulse {
+  animation: orbPulse 4s ease-in-out infinite;
+}
+
+/* Vertical line draw animation */
+@keyframes lineDraw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Button hover effects */
+.btn-cyan {
+  @apply relative overflow-hidden;
+  background: transparent;
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.btn-cyan:hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.9);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+}
+
+.btn-cyan-filled {
+  @apply relative overflow-hidden;
+  background: var(--cyan);
+  color: var(--dark-bg);
+  transition: all 0.3s ease;
+}
+
+.btn-cyan-filled:hover {
+  box-shadow: 0 0 40px rgba(0, 240, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Card hover */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 240, 255, 0.4);
+}
+
+/* Skill card */
+.skill-card {
+  @apply bg-[#0E1116] border border-[rgba(0,240,255,0.18)] rounded-lg p-6;
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+  border-color: rgba(0, 240, 255, 0.5);
+  transform: translateY(-4px);
+}
+
+/* Timeline */
+.timeline-line {
+  @apply absolute left-0 top-0 w-[3px] bg-gradient-to-b from-[#00F0FF] to-transparent;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
+
+/* Hide scrollbar for horizontal scroll sections */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Section base */
+.section-pinned {
+  @apply relative w-screen h-screen overflow-hidden;
+}
+
+/* Image treatment */
+.img-cyan-tint {
+  filter: saturate(0.75) contrast(1.05);
+}
+
+/* Navigation */
+.nav-link {
+  @apply font-mono text-xs tracking-[0.12em] text-[#A7AFBA] hover:text-[#00F0FF] transition-colors duration-300;
+}
+
+/* Badge */
+.badge-mono {
+  @apply font-mono text-xs tracking-[0.15em] text-[#00F0FF] uppercase;
+}
+
+/* Headline styling */
+.headline-display {
+  @apply font-display font-bold uppercase tracking-tight leading-[0.95];
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .orb-pulse {
+    animation: none;
+  }
+}
